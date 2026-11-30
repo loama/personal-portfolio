@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction A, The shelf: home sketch</title>
+<style>
+@font-face{font-family:Modernist;src:url(../../../public/fonts/Sk-Modernist-Bold.otf)}
+@font-face{font-family:VCR;src:url(../../../public/fonts/VCR-OSD-Mono-Latin.woff)}
+:root{--ink:#000;--muted:#666;--paper:#fff;--mist:#f4f4f4;--edge:#ececec;--brand:#ff5125;--accent:#b63312}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Modernist,sans-serif;margin:0;letter-spacing:-.035em}
+.mono{font-family:VCR,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.logo{font-family:Modernist;font-size:20px;letter-spacing:-.03em}.logo i{color:var(--brand);font-style:normal}
+.logo small{display:block;font:12px ui-sans-serif;color:var(--muted);letter-spacing:0}
+nav{display:flex;gap:22px;align-items:center;font-size:14px}nav a{color:var(--ink);text-decoration:none}
+.pill{background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px}
+.eyebrow{font-size:15px;color:var(--muted)}.eyebrow:before{content:"\2197";color:var(--brand);margin-right:8px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 64px}
+h1{font-size:clamp(44px,7vw,92px);line-height:1;margin:14px 0 20px}
+.lede{font-size:20px;color:var(--muted);max-width:30em}.lede a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.cta{display:flex;gap:14px;margin-top:28px;align-items:center;flex-wrap:wrap}
+.btn{background:#d83a13;color:#fff;border:1px solid #c33210;border-radius:5px;padding:12px 18px;font-size:13px;box-shadow:inset 0 1px 0 #ffffff47,0 6px 14px #ff512524}
+.link{color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.portrait{justify-self:end;width:min(320px,100%);aspect-ratio:1260/1849;border-radius:26px;border:6px solid var(--brand);overflow:hidden;box-shadow:0 18px 65px -30px rgba(110,40,20,.4)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.section{border-top:1px solid var(--edge);padding:56px 0}
+.section h2{font-size:clamp(30px,3.4vw,52px);line-height:1.1;margin:12px 0 8px}
+.sub{color:var(--muted);max-width:36em}
+.shelf{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:36px}
+.card{background:var(--mist);box-shadow:inset 0 0 0 1px var(--edge);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:340px;overflow:hidden}
+.card h3{font-size:26px}.card p{margin:0;color:var(--muted);font-size:15px}
+.c-sup{grid-column:span 7}.c-con{grid-column:span 5}.c-duo{grid-column:span 5}.c-tra{grid-column:span 7}
+.tag{font-size:12px;color:var(--muted)}
+.mini{margin-top:auto;border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.08),inset 0 0 0 1px var(--edge);padding:14px}
+.prompt{display:flex;justify-content:space-between;align-items:center;color:#999;font-size:14px;height:44px}
+.send{width:30px;height:30px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips span{font-size:12px;background:var(--mist);border-radius:99px;padding:5px 10px;color:#444}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpis div{border:1px solid var(--edge);border-radius:10px;padding:8px;font-size:11px;color:var(--muted)}.kpis b{display:block;font:20px Modernist;color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:10px}.bars i{flex:1;background:linear-gradient(#ff7a55,#ff5125);border-radius:3px 3px 0 0}
+.device{align-self:center;width:230px;height:96px;border-radius:14px;background:linear-gradient(#e9dccd,#bfae9b);padding:8px;position:relative;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.device:before,.device:after{content:"";position:absolute;top:34px;width:9px;height:28px;background:#ff5125;border-radius:5px}.device:before{left:-5px}.device:after{right:-5px}
+.screen{height:100%;border-radius:8px;background:#0b0b0b;display:flex;gap:26px;justify-content:center;align-items:center;color:#ffe9a8;font:28px VCR}
+.map{height:130px;border-radius:12px;background:radial-gradient(circle at 20% 40%,#c9540f 0 14px,transparent 15px),radial-gradient(circle at 48% 30%,#c9540f 0 22px,transparent 23px),radial-gradient(circle at 70% 55%,#b8791a 0 12px,transparent 13px),radial-gradient(circle at 85% 35%,#2e8b57 0 9px,transparent 10px),#cfd5da;position:relative}
+.map:after{content:"Live map";position:absolute;left:10px;bottom:8px;background:#fff;border-radius:99px;padding:4px 10px;font-size:11px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.timeline div{border-top:2px solid var(--ink);padding-top:12px;font-size:14px;color:var(--muted)}.timeline b{display:block;color:var(--ink);font:20px Modernist}
+footer{border-top:1px solid var(--edge);padding:30px 0 50px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}.portrait{justify-self:start;width:200px}.shelf>*{grid-column:span 12!important}.timeline{grid-template-columns:1fr 1fr}nav a.hide{display:none}}
+</style></head><body><div class="wrap">
+<header><div class="logo">eduardo lopez<i>.</i><small>you can call me edu</small></div><nav><a class="hide" href="#">Work</a><a class="hide" href="#">CV</a><a class="hide" href="#">For agents</a><span class="mono pill">EN / ES</span></nav></header>
+<section class="hero"><div><div class="eyebrow mono">Founder and full stack AI engineer</div>
+<h1>Eduardo López</h1>
+<p class="lede">Building startup products since 2015. Now building <a href="#">Supervisor</a>, <a href="#">Constructor</a> and <a href="#">Duo</a>: software to help SMBs run better using AI.</p>
+<div class="cta"><span class="btn mono">Download PDF</span><a class="link" href="#">Say hi on WhatsApp</a><a class="link" href="#">Resume</a></div></div>
+<div class="portrait"><img src="../../../public/images/eduardo-portrait.webp" alt="Eduardo"></div></section>
+
+<section class="section"><div class="eyebrow mono">What I'm building now</div><h2>Four things on the shelf.</h2>
+<p class="sub">Each card is a live fragment of the product, not a screenshot: the prompt box types, the device blinks, the map updates.</p>
+<div class="shelf">
+<article class="card c-sup"><span class="tag mono">Supervisor, founder</span><h3>Supervise and run your business automatically.</h3><p>All the info about your operations in a single centralized place.</p>
+<div class="mini"><div class="prompt"><span>Ask about sales, HR, inventory...</span><span class="send">&uarr;</span></div><div class="chips"><span>Sales this week</span><span>Who is out Friday?</span><span>Low stock</span></div></div></article>
+<article class="card c-con"><span class="tag mono">Constructor, founder</span><h3>Build software together.</h3><p>Apps, websites, APIs, MCPs, dashboards, scheduled jobs.</p>
+<div class="mini"><div class="kpis"><div>Revenue<b>$48,290</b></div><div>Orders<b>1,284</b></div><div>Avg<b>$37.60</b></div></div><div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div></article>
+<article class="card c-duo"><span class="tag mono">Duo</span><h3>A digital coworker, always available for you.</h3><p>Automates things, suggests from what it sees on your screen, helps you remember everything.</p>
+<div class="device"><div class="screen"><span>^</span><span>^</span></div></div></article>
+<article class="card c-tra"><span class="tag mono">Live Transit, open source</span><h3>Live status, line maps and vehicle positions for public transport worldwide.</h3><p>Straight from the operators. Open source, with a public API and an MCP server.</p>
+<div class="map"></div></article>
+</div></section>
+
+<section class="section"><div class="eyebrow mono">Before that</div><h2>Shipping first versions since 2015.</h2>
+<div class="timeline"><div><b>amiloz</b>Cofounder and CTO, YC W22. 2021 to 2022.</div><div><b>Nixtla</b>Head of Web. First web engineer, first TimeGPT API.</div><div><b>freelance</b>Selia, MarketPryce, CervezaSiempre. 2018 to now.</div><div><b>Rappi, Eiya, Zeel, Betterfin</b>2016 to 2021.</div></div></section>
+<footer><span>&copy; 2026 Eduardo López</span><span>GitHub &middot; LinkedIn &middot; X &middot; API &amp; MCP &middot; For agents</span></footer>
+</div></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction B, Field notes: home sketch</title>
+<style>
+@font-face{font-family:Modernist;src:url(../../../public/fonts/Sk-Modernist-Bold.otf)}
+@font-face{font-family:VCR;src:url(../../../public/fonts/VCR-OSD-Mono-Latin.woff)}
+:root{--paper:#faf8f4;--ink:#1b1a17;--muted:#6b675f;--rule:#e4dfd6;--brand:#ff5125;--accent:#b63312}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+.col{max-width:680px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:36px 0 0;font:14px ui-sans-serif,system-ui}
+header b{font-family:Modernist;font-size:18px;letter-spacing:-.03em}header b i{color:var(--brand);font-style:normal}
+header nav{display:flex;gap:18px;color:var(--muted)}
+.mono{font-family:VCR,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted)}
+h1{font:400 clamp(40px,6vw,60px)/1.05 "Iowan Old Style",Georgia,serif;letter-spacing:-.02em;margin:64px 0 22px}
+h1 em{color:var(--accent)}
+p{margin:0 0 1em}a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:4px}
+.now{margin:48px 0;padding:20px 22px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.now ul{margin:10px 0 0;padding:0;list-style:none;font-size:17px}.now li{padding:6px 0;border-top:1px dotted var(--rule);display:flex;gap:14px}.now li:first-child{border:0}
+.now li span{font:12px VCR;color:var(--muted);flex:0 0 78px;padding-top:5px;text-transform:uppercase}
+h2{font:12px VCR;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:56px 0 8px;font-weight:400;display:flex;gap:10px;align-items:center}h2:before{content:"";height:1px;width:28px;background:var(--brand)}
+.entry{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.entry time{font:12px VCR;color:var(--muted);text-transform:uppercase;padding-top:6px}
+.entry h3{font:400 22px/1.3 "Iowan Old Style",Georgia,serif;margin:0 0 6px}.entry p{font-size:17px;color:#47443d;margin:0}
+.src{display:inline-block;margin-top:8px;font:12px ui-monospace,monospace;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:9px 0;border-top:1px solid var(--rule);vertical-align:top}td:first-child{width:130px;font:12px VCR;color:var(--muted);text-transform:uppercase;padding-top:13px}td:last-child{text-align:right;color:var(--muted);font:13px ui-sans-serif}
+footer{margin:64px 0 48px;padding-top:20px;border-top:1px solid var(--ink);font:13px ui-sans-serif;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fig{float:right;width:132px;margin:64px 0 12px 22px;border-radius:3px;filter:grayscale(1);aspect-ratio:3/4;object-fit:cover}
+@media(max-width:560px){.entry{grid-template-columns:1fr;gap:2px}.fig{width:96px}header nav a:nth-child(n+3){display:none}}
+</style></head><body><div class="col">
+<header><b>eduardo lopez<i>.</i></b><nav><a href="#">Notes</a><a href="#">Work</a><a href="#">CV</a><a href="#">ES</a></nav></header>
+<img class="fig" src="../../../public/images/eduardo-portrait.webp" alt="">
+<h1>I build the first version, then <em>keep notes</em>.</h1>
+<p>I'm Edu, a founder and full stack AI engineer. I've been building startup products since 2015: apps, APIs and the teams around them. Right now I'm working on <a href="#">Supervisor</a>, <a href="#">Constructor</a> and <a href="#">Duo</a>, and I'm Head of Web at <a href="#">Nixtla</a>.</p>
+<p>This is where I write down what shipped, what broke and what I would do differently. Every claim links to its source.</p>
+
+<div class="now"><span class="mono">Now, updated Nov 30, 2026</span><ul>
+<li><span>Supervisor</span>Founder. Running a business through conversation.</li>
+<li><span>Constructor</span>Building software together with teammates and agents.</li>
+<li><span>Duo</span>A digital coworker, always available for you.</li>
+<li><span>Nixtla</span>Head of Web. A little over three years as of Oct 2026.</li></ul></div>
+
+<h2>Notes</h2>
+<div class="entry"><time>Nov 6, 2026</time><div><h3>Added Live Transit to this site</h3><p>An open source side project: live status, line maps and vehicle positions for public transport, straight from the operators, with a public API and an MCP server.</p><a class="src" href="#">github.com/loama/personal-portfolio/pull/15</a></div></div>
+<div class="entry"><time>Aug 10, 2026</time><div><h3>Put the fix where the routes live</h3><p>Four old documentation URLs returned 404. The website forwards docs requests to Mintlify, so the redirects belong in Mintlify's configuration, not in the website.</p><a class="src" href="#">github.com/Nixtla/nixtla/pull/855</a></div></div>
+<div class="entry"><time>Aug 7, 2026</time><div><h3>Replace the previous documentation output</h3><p>Both docs workflows now remove the old HierarchicalForecast output before copying the rebuilt directory, so stale files cannot linger.</p><a class="src" href="#">github.com/Nixtla/docs, commit e9a8c4b</a></div></div>
+
+<h2>Roles</h2>
+<table><tr><td>2023 to now</td><td>Supervisor, founder</td><td>product</td></tr><tr><td>Now</td><td>Nixtla, Head of Web</td><td>web</td></tr><tr><td>2021 to 2022</td><td>amiloz, cofounder and CTO</td><td>YC W22</td></tr><tr><td>2018 to now</td><td>freelance, software consultant</td><td>startups</td></tr><tr><td>2015 to 2021</td><td>Rappi, Eiya, Zeel, Betterfin, Centraal</td><td>teams</td></tr></table>
+<footer><span>&copy; 2026 Eduardo López</span><span>RSS &middot; GitHub &middot; LinkedIn &middot; X &middot; API &amp; MCP</span></footer>
+</div></body></html>
