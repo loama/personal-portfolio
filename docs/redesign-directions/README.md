@@ -8,7 +8,7 @@ Four visual directions, each with a home page sketch, a second page sketch, refe
 - **Second design** (`/en/v2`): a dark, monochrome, eight chapter page that copies albinanikiforova.com on Eduardo's request (`docs/content-sources.md`, "Visual assets"). It is already a different language from the live site, so any redesign also has to say what happens to v1 and v2.
 - **What the content can carry**: `content/profile.json` holds the only claims the site may make, each with a source in `docs/content-sources.md`, in English and Spanish. `AGENTS.md` forbids inferred revenue, customer counts or impact. The site also ships PDF and JSON résumés, `/api/resume`, `/mcp` and `/en/agents`. These constraints apply to all four directions.
 - **Voice**: "you can call me edu" under the wordmark, "Hi, I'm Edu." in v2, first person and plain in the résumé text ("I built the first version of every product, then hired a team"). No hype words, no dashes.
-- **Gaps in what the site shows**: Duo (with-duo.com, "A digital coworker, always available for you.") and Live Transit's current numbers. Live Transit was added to the site in PR 15 (2026-11-06). Whether Duo goes on the site is Eduardo's call and is open for all four directions.
+- **Gaps in what the site shows**: Duo (with-duo.com, "A digital coworker, always available for you.") and Live Transit's current numbers. Live Transit was added to the site in PR 15 (2026-11-06). Its place on the site is open for all four directions (decision 2).
 
 ## Evidence for the sketches
 
@@ -22,7 +22,7 @@ Four visual directions, each with a home page sketch, a second page sketch, refe
 | Nixtla docs commit `e9a8c4b`, 2026-08-07, author `loama` | `gh api repos/Nixtla/docs/commits/e9a8c4b88fe67e19673a459ae564697030ab12df` |
 | Live Transit added to this site, 2026-11-06 | `loama/personal-portfolio` PR 15 |
 
-Not sourced, so illustrative only: the Constructor dashboard numbers (sample data like the product site's demo), the hero lines, the chat answers in direction D (they paraphrase `profile.json`), and the narrative, aside and diff block in direction B's note page. Duo as one of Eduardo's current products comes from the task brief, not from `profile.json`. "A little over three years" at Nixtla is `profile.json`'s wording as of October 2026.
+Not sourced, so illustrative only: the Constructor dashboard numbers (sample data like the product site's demo), the hero lines, the chat answers in direction D (they paraphrase `profile.json`), and the narrative, aside and diff block in direction B's note page. `profile.json` does not list Duo, so Duo in the mocks is illustrative until decision 2 below is made. "A little over three years" at Nixtla is `profile.json`'s wording as of October 2026.
 
 ## Directions
 
@@ -43,7 +43,7 @@ Not sourced, so illustrative only: the Constructor dashboard numbers (sample dat
 
 - Home: [mock](mocks/b-notes-home.html), [desktop](shots/b-notes-home-desktop.png), [mobile](shots/b-notes-home-mobile.png). Note page: [mock](mocks/b-notes-note.html), [desktop](shots/b-notes-note-desktop.png).
 - References: [paco.me](https://paco.me), [brianlovin.com](https://brianlovin.com), [maggieappleton.com](https://maggieappleton.com), [robinsloan.com](https://www.robinsloan.com).
-- Effort: medium. A content model for notes (MDX or JSON next to `profile.json`), an RSS feed, bilingual entries. Entries can start from the real public work already in the repo: the three in the mock are real.
+- Effort: medium. A content model for notes (MDX or JSON next to `profile.json`), an RSS feed, bilingual entries. Entries can start from the real public work already in the repo: the three entries in the home mock link to real public work, and only the note page's narrative is illustrative.
 - Phone: best of the four. One column of text.
 - Ages: best, if it is fed. A log with no new entries reads as abandoned, so the plan needs a cadence, or entries generated from merged public PRs.
 - Tradeoff: it fits the repo's rule that every claim cites a source, and it carries Eduardo's voice better than any layout. It gives up visual spectacle and needs writing.
