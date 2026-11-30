@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction D, Ask Edu: home sketch</title>
+<style>
+@font-face{font-family:Modernist;src:url(../../../public/fonts/Sk-Modernist-Bold.otf)}
+@font-face{font-family:VCR;src:url(../../../public/fonts/VCR-OSD-Mono-Latin.woff)}
+:root{--ink:#0a0a0a;--muted:#666;--mist:#f4f4f4;--edge:#ececec;--brand:#ff5125;--accent:#b63312}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
+.frame{max-width:1180px;margin:0 auto;border-left:1px solid var(--edge);border-right:1px solid var(--edge);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--edge)}
+.logo{font:19px Modernist;letter-spacing:-.03em}.logo i{color:var(--brand);font-style:normal}
+.nav a{color:#333;text-decoration:none}.nav{display:flex;gap:20px;align-items:center;font-size:14px;color:#333}.nav .btn{border:1px solid var(--edge);border-radius:8px;padding:7px 12px}
+.mono{font-family:VCR,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.main{max-width:720px;margin:0 auto;padding:64px 24px 40px;text-align:center}
+.eyebrow{font-size:14px;color:var(--muted)}.eyebrow:before{content:"\2197";color:var(--brand);margin-right:8px}
+h1{font:clamp(40px,6vw,68px)/1.02 Modernist;letter-spacing:-.045em;margin:14px 0 14px}
+.lede{color:var(--muted);font-size:18px;margin:0 auto;max-width:30em}
+.box{margin:34px auto 0;text-align:left;border:1px solid var(--edge);border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.05);background:#fff}
+.box .q{color:#9a9a9a;min-height:44px}.row{display:flex;justify-content:space-between;align-items:center}
+.send{width:34px;height:34px;border-radius:10px;background:#111;color:#fff;display:grid;place-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}.chips span{font-size:13px;background:var(--mist);border-radius:99px;padding:7px 13px;color:#333}
+.thread{max-width:720px;margin:20px auto 0;padding:0 24px;text-align:left}
+.asked{display:flex;justify-content:flex-end;margin:0 0 14px}.asked span{background:#111;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;font-size:15px}
+.ans{border:1px solid var(--edge);border-radius:16px;padding:18px 20px;background:#fff}
+.ans p{margin:0 0 10px}.ans b{font-weight:600}
+.cites{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cites a{font:12px ui-monospace,monospace;color:var(--accent);border:1px solid #f1d4c9;background:#fff6f2;border-radius:6px;padding:3px 8px;text-decoration:none}
+.fine{font-size:12px;color:var(--muted);margin-top:10px}
+.below{max-width:720px;margin:56px auto 0;padding:28px 24px 60px;border-top:1px solid var(--edge)}
+.below h2{font:12px VCR;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.t{background:var(--mist);border-radius:14px;padding:14px;font-size:14px;color:var(--muted)}.t b{display:block;font:18px Modernist;color:var(--ink);letter-spacing:-.02em}
+.foot{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:18px 24px;border-top:1px solid var(--edge);flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.nav a.hide{display:none}.grid{grid-template-columns:1fr}.main{padding-top:36px}}
+</style></head><body><div class="frame">
+<header><div class="logo">eduardo lopez<i>.</i></div><div class="nav"><a class="hide" href="#">Work</a><a class="hide" href="#">CV</a><a class="hide" href="#">For agents</a><span class="btn mono">EN / ES</span></div></header>
+<div class="main"><div class="eyebrow mono">Ask me anything</div>
+<h1>Hi, I'm Edu. Ask me about my work.</h1>
+<p class="lede">Founder and full stack AI engineer. Answers come only from my published record, and every answer shows its source.</p>
+<div class="box"><div class="q">Ask about Supervisor, amiloz, Nixtla...</div><div class="row"><span class="mono" style="font-size:12px;color:#999">Press enter</span><span class="send">&uarr;</span></div></div>
+<div class="chips"><span>What are you building now?</span><span>What did you do at amiloz?</span><span>Show me your public work</span><span>Can I see the CV?</span></div></div>
+<div class="thread"><div class="asked"><span>What did you do at Nixtla?</span></div>
+<div class="ans"><p>I was Nixtla's <b>first web engineer</b> and, for most of that time, the only one. I created the first API serving TimeGPT, the developer dashboard and the website, and I own monitoring, analytics and HubSpot integrations. I am still Head of Web.</p>
+<p>One public example: four old documentation URLs returned 404, so I added the redirects where the routes live, in Mintlify's configuration.</p>
+<div class="cites"><a href="#">profile.json, work: nixtla</a><a href="#">Nixtla/nixtla PR 855</a></div>
+<div class="fine">Answered from content/profile.json. Nothing here is inferred. <u>Download the CV</u></div></div></div>
+<div class="below"><h2>Or just read</h2><div class="grid"><div class="t"><b>Supervisor</b>Founder, 2023 to now</div><div class="t"><b>Constructor</b>Founder</div><div class="t"><b>Duo</b>A digital coworker for your Mac</div><div class="t"><b>Live Transit</b>Open source, API and MCP</div></div></div>
+<div class="foot"><span>&copy; 2026 Eduardo López</span><span>GitHub &middot; LinkedIn &middot; X &middot; API &amp; MCP</span></div>
+</div></body></html>
