@@ -5,7 +5,7 @@ Four visual directions, each with a home page sketch, a second page sketch, refe
 ## Where the site is today
 
 - **Live site** (`eduardo-lopez.com`, 2026-11-30): a white, orange and black résumé page. Sk Modernist headings, VCR OSD Mono labels, an orange-framed portrait, Supervisor and Constructor cards, then an expandable experience list. It reads as a CV, and it shares its tokens with trysupervisor.com. Source: `src/app/globals.css`, `README.md`.
-- **Second design** (`/en/v2`): a dark, monochrome, ten chapter page that copies albinanikiforova.com on Eduardo's request (`docs/content-sources.md`, "Visual assets"). It is already a different language from the live site, so any redesign also has to say what happens to v1 and v2.
+- **Second design** (`/en/v2`): a dark, monochrome, eight chapter page that copies albinanikiforova.com on Eduardo's request (`docs/content-sources.md`, "Visual assets"). It is already a different language from the live site, so any redesign also has to say what happens to v1 and v2.
 - **What the content can carry**: `content/profile.json` holds the only claims the site may make, each with a source in `docs/content-sources.md`, in English and Spanish. `AGENTS.md` forbids inferred revenue, customer counts or impact. The site also ships PDF and JSON résumés, `/api/resume`, `/mcp` and `/en/agents`. These constraints apply to all four directions.
 - **Voice**: "you can call me edu" under the wordmark, "Hi, I'm Edu." in v2, first person and plain in the résumé text ("I built the first version of every product, then hired a team"). No hype words, no dashes.
 - **Gaps in what the site shows**: Duo (with-duo.com, "A digital coworker, always available for you.") and Live Transit's current numbers. Live Transit was added to the site in PR 15 (2026-11-06). Whether Duo goes on the site is Eduardo's call and is open for all four directions.
@@ -16,13 +16,13 @@ Four visual directions, each with a home page sketch, a second page sketch, refe
 |---|---|
 | Role, summary, dates, amiloz, Nixtla, freelance, earlier roles | `content/profile.json`, live site |
 | Supervisor and Constructor one-liners | `profile.json` projects, trysupervisor.com, useconstructor.com |
-| Duo tagline and device look | with-duo.com, 2026-11-30 |
-| Live Transit description, "636 live sources in 43 countries" | livetransit.vercel.app, 2026-11-30 (a live figure) |
+| Duo tagline, "Hey, I'm Duo!", the one-line description and the device look | with-duo.com, 2026-11-30 |
+| Live Transit description | livetransit.vercel.app, 2026-11-30 |
 | Nixtla PR 855, merged 2026-08-10, author `loama` | `gh api repos/Nixtla/nixtla/pulls/855` |
 | Nixtla docs commit `e9a8c4b`, 2026-08-07, author `loama` | `gh api repos/Nixtla/docs/commits/e9a8c4b88fe67e19673a459ae564697030ab12df` |
 | Live Transit added to this site, 2026-11-06 | `loama/personal-portfolio` PR 15 |
 
-Not sourced, so illustrative only: the Constructor dashboard numbers (sample data like the product site's demo), the hero lines, the chat answers in direction D (they paraphrase `profile.json`), and the diff block in direction B's note page.
+Not sourced, so illustrative only: the Constructor dashboard numbers (sample data like the product site's demo), the hero lines, the chat answers in direction D (they paraphrase `profile.json`), and the narrative, aside and diff block in direction B's note page. Duo as one of Eduardo's current products comes from the task brief, not from `profile.json`. "A little over three years" at Nixtla is `profile.json`'s wording as of October 2026.
 
 ## Directions
 
@@ -54,7 +54,7 @@ Not sourced, so illustrative only: the Constructor dashboard numbers (sample dat
 
 - Home: [mock](mocks/c-desk-home.html), [desktop](shots/c-desk-home-desktop.png), [mobile](shots/c-desk-home-mobile.png). CV sheet: [mock](mocks/c-desk-cv.html), [desktop](shots/c-desk-cv-desktop.png).
 - References: [with-duo.com](https://with-duo.com) (the cork board is already Duo's), [lynnandtonic.com](https://lynnandtonic.com), [poolsuite.net](https://poolsuite.net), [joshwcomeau.com](https://www.joshwcomeau.com), [teenage.engineering](https://teenage.engineering).
-- Effort: highest. Illustration and object quality decide whether it works, and Eduardo holds Duo's work to an Apple-level bar. Each object needs real craft.
+- Effort: highest. Illustration and object quality decide whether it works, and each object needs real craft to avoid reading as clip art.
 - Phone: needs its own stacked layout (the mock shows one), and the scattered feel is mostly lost.
 - Ages: worst. It is a style that dates, and it borrows Duo's cork board, which blurs the line between his personal site and the Duo brand.
 - Tradeoff: the most memorable and the most "Edu". It also puts the least weight on credibility, which a fundraising or hiring reader checks first.
@@ -99,5 +99,5 @@ Treat **D** as a later layer on B, since the content record, `/mcp` and `/api/re
 - Mobile renders are a 390 px wide Chromium capture, not tested on an iPhone.
 - Mock fonts for B use a system serif. A real build needs a licensed or OFL serif chosen with Eduardo.
 - No performance, accessibility or Lighthouse check was run on the mocks.
-- The live Live Transit and Duo figures were read on 2026-11-30 and will change.
+- The Duo and Live Transit descriptions were read from the live sites on 2026-11-30 and will change.
 - Spanish copy was not drafted for any direction.

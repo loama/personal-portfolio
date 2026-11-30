@@ -8,11 +8,11 @@ aside{border-left:3px solid var(--brand);padding:4px 0 4px 16px;color:var(--mute
 .src{margin-top:34px;padding:16px 18px;background:#fff;border:1px solid var(--rule);border-radius:4px;font:14px/1.6 ui-sans-serif}.src b{font:12px VCR;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;display:block;margin-bottom:6px}
 .pn{display:flex;justify-content:space-between;margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--ink);font:14px ui-sans-serif}</style></head><body><div class="col">
 <header><b>eduardo lopez<i>.</i></b><span>&larr; All notes</span></header>
-<div class="m">Aug 10, 2026 &middot; Nixtla &middot; 2 min</div><h1>Put the fix where the routes live</h1>
+<div class="m">Aug 10, 2026 &middot; Nixtla</div><h1>Put the fix where the routes live</h1>
 <p>Four old documentation URLs were returning 404. The obvious fix was in the website, since that is where people land. But the website only forwards documentation requests to Mintlify, and Mintlify owns the routes.</p>
 <pre><span class="d">- /old/path-one   404</span>
 <span class="a">+ /old/path-one   redirect to its replacement</span></pre>
 <p>So the redirects went into Mintlify's configuration. Each old address now maps to its replacement, and I recorded the destination checks in the pull request.</p>
 <aside>What I would do differently: check who owns a route before reaching for the nearest file.</aside>
-<div class="src"><b>Sources</b><a href="#">Nixtla/nixtla pull request 855</a>, merged Aug 10, 2026. Illustrative diff above, see the pull request for the real one.</div>
+<div class="src"><b>Sources</b><a href="#">Nixtla/nixtla pull request 855</a>, merged Aug 10, 2026. Sketch copy: the aside, the narrative and the diff above are illustrative, not Eduardo's words. The 404 and Mintlify facts come from the pull request.</div>
 <div class="pn"><span>&larr; Added Live Transit to this site</span><span>Replace the previous documentation output &rarr;</span></div></div></body></html>
