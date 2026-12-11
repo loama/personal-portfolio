@@ -18,6 +18,7 @@ import fullPortrait from "../../../public/images/eduardo-portrait.webp";
 import supervisorShot from "../../../public/images/projects/supervisor.webp";
 import constructorShot from "../../../public/images/projects/constructor.webp";
 import liveTransitShot from "../../../public/images/projects/live-transit.webp";
+import "./poster-font.css";
 import "./home.css";
 
 const serif = localFont({ src: "../../../public/fonts/InstrumentSerif-Italic-Latin.woff2", variable: "--font-italic", weight: "400", style: "italic", display: "swap", preload: false });

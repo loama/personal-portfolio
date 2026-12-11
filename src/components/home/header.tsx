@@ -32,7 +32,7 @@ export function HomeHeader({ locale }: { locale: Locale }) {
         <p>Eduardo López</p>
         <button type="button" className="home-menu-close" popoverTarget="home-menu" popoverTargetAction="hide">{copy.close}</button>
       </div>
-      <MenuLinks label={copy.menu} links={links} />
+      <MenuLinks label={copy.menu} links={links} menuId="home-menu" />
     </div>
   </header>;
 }

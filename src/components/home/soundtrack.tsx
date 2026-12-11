@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/site";
 import { homeCopy } from "@/lib/home-copy";
+import { SOUNDTRACK_PLAY_EVENT } from "@/lib/soundtrack";
+import "./soundtrack.css";
 
 const SOUNDTRACK = {
   id: "3NgAAoUZPkxL5mpvUI7Rl5",
@@ -23,6 +25,7 @@ export function Soundtrack({ locale }: { locale: Locale }) {
   const ready = useRef(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const playing = state === "playing";
+  const current = useRef(state);
 
   // The embed speaks the postMessage protocol of Spotify's iframe API, so no Spotify script runs on this origin.
   useEffect(() => {
@@ -39,6 +42,17 @@ export function Soundtrack({ locale }: { locale: Locale }) {
     }
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
+  }, []);
+
+  useEffect(() => { current.current = state; }, [state]);
+
+  useEffect(() => {
+    function play() {
+      if (current.current === "idle") setState("loading");
+      else if (current.current === "paused" && ready.current) frame.current?.contentWindow?.postMessage({ command: "toggle" }, ORIGIN);
+    }
+    window.addEventListener(SOUNDTRACK_PLAY_EVENT, play);
+    return () => window.removeEventListener(SOUNDTRACK_PLAY_EVENT, play);
   }, []);
 
   useEffect(() => {

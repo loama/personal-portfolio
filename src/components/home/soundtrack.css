@@ -1,0 +1,31 @@
+/* Each page sets the accent, surface, ink and fonts; these defaults match the home page. */
+.soundtrack { --soundtrack-accent: #f3e04a; --soundtrack-surface: #f4eee2; --soundtrack-ink: #16130f; --soundtrack-display: "Anton Poster", Impact, sans-serif; --soundtrack-italic: var(--font-italic, serif); position: fixed; right: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem); z-index: 20; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: .6rem; }
+.soundtrack-toggle { display: inline-flex; min-height: 52px; align-items: center; gap: .7rem; padding: 0 1.1rem 0 .95rem; border: 2px solid var(--soundtrack-ink); border-radius: 999px; background: var(--soundtrack-accent); color: var(--soundtrack-ink); box-shadow: 4px 4px 0 var(--soundtrack-ink); font-size: .82rem; transition: transform 200ms var(--ease, cubic-bezier(.2, .8, .2, 1)), box-shadow 200ms var(--ease, cubic-bezier(.2, .8, .2, 1)); }
+.soundtrack-toggle:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--soundtrack-ink); }
+.soundtrack-label b { font-family: var(--soundtrack-display); font-weight: 400; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .01em; }
+.soundtrack-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+.soundtrack-bars i { width: 3px; height: 30%; border-radius: 2px; background: currentColor; transform-origin: bottom; }
+.soundtrack:not([data-state="playing"]) .soundtrack-bars i:nth-child(2) { height: 70%; }
+.soundtrack:not([data-state="playing"]) .soundtrack-bars i:nth-child(3) { height: 50%; }
+.soundtrack:not([data-state="playing"]) .soundtrack-bars i:nth-child(4) { height: 85%; }
+@keyframes eq { from { height: 20%; } to { height: 100%; } }
+.soundtrack-panel { width: min(360px, calc(100vw - 1.5rem)); padding: .9rem; border: 2px solid var(--soundtrack-ink); background: var(--soundtrack-surface); color: var(--soundtrack-ink); box-shadow: 6px 6px 0 var(--soundtrack-ink); transform-origin: bottom right; transition: opacity 250ms var(--ease, cubic-bezier(.2, .8, .2, 1)), transform 350ms var(--ease, cubic-bezier(.2, .8, .2, 1)), visibility 0s linear 0s; }
+.soundtrack[data-open="false"] .soundtrack-panel { position: absolute; bottom: 0; right: 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px) scale(.96); transition: opacity 200ms, transform 250ms var(--ease, cubic-bezier(.2, .8, .2, 1)), visibility 0s linear 250ms; }
+.soundtrack-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.soundtrack-head p { display: grid; margin: 0; line-height: 1.1; }
+.soundtrack-kicker { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.soundtrack-name { margin-top: .3rem; font-family: var(--soundtrack-display); font-size: 2rem; text-transform: uppercase; }
+.soundtrack-artist { font-family: var(--soundtrack-italic); font-style: italic; font-size: 1.1rem; }
+.soundtrack-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -.4rem -.4rem 0 0; font-size: 1.6rem; line-height: 1; }
+.soundtrack-frame { min-height: 152px; margin-top: .8rem; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--soundtrack-ink) 8%, transparent); }
+.soundtrack-frame iframe { display: block; border: 0; }
+.soundtrack-note { margin: .7rem 0 0; font-size: .75rem; line-height: 1.45; color: color-mix(in srgb, var(--soundtrack-ink) 70%, transparent); }
+.soundtrack-note a { color: var(--soundtrack-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .soundtrack-toggle:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--soundtrack-ink); } }
+@media (max-width: 520px) { .soundtrack-label { display: none; } .soundtrack-toggle { width: 52px; padding: 0; justify-content: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .soundtrack[data-state="playing"] .soundtrack-bars i { animation: eq 900ms ease-in-out infinite alternate; }
+  .soundtrack[data-state="playing"] .soundtrack-bars i:nth-child(2) { animation-delay: -300ms; animation-duration: 700ms; }
+  .soundtrack[data-state="playing"] .soundtrack-bars i:nth-child(3) { animation-delay: -600ms; animation-duration: 1100ms; }
+  .soundtrack[data-state="playing"] .soundtrack-bars i:nth-child(4) { animation-delay: -150ms; animation-duration: 800ms; }
+}
