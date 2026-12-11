@@ -30,6 +30,10 @@ Open `/en/v2` or `/es/v2` for the second design, based on [albinanikiforova.com]
 
 The matching CV pages are `/en/v2/resume/founder` and `/en/v2/resume/employee`, with Spanish versions under `/es/v2/resume/`. They reuse the existing experience details, PDF and JSON downloads, API and MCP. The second design defaults to dark and stores its Device, Light or Dark preference separately. The original résumé is linked from the second design's footer.
 
+## Poster version
+
+Open `/en/v3` or `/es/v3` for the poster version. It follows the structure and motion of [daddyyankee.com](https://daddyyankee.com/): an opening screen that starts Parachute on Enter, the name framed between two giant words, a timeline whose years roll like an odometer, torn paper edges between color blocks, and the hero repeated before the footer. The opening screen shows once per visit, Escape skips it without sound, and the scroll effects use CSS scroll timelines that are off under reduced motion. The landscape images are illustrations, three supplied by Eduardo and eight generated, listed in `docs/content-sources.md`.
+
 ## Validate a change
 
 ```sh
