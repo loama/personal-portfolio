@@ -100,10 +100,10 @@ test("theme choices persist through navigation, language changes and reload", as
   await expectAppearance(page, "dark");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("portfolio_theme"))).toBe("dark");
   await page.locator("header .wordmark").click();
-  await expect(page).toHaveURL(/\/en\/resume\/founder$/);
+  await expect(page).toHaveURL(/\/en$/);
   await expectAppearance(page, "dark");
   await page.getByRole("navigation", { name: "Language", exact: true }).getByRole("link", { name: "ES", exact: true }).click();
-  await expect(page).toHaveURL(/\/es\/resume\/founder$/);
+  await expect(page).toHaveURL(/\/es$/);
   await expect(page.getByRole("radio", { name: "Oscuro", exact: true })).toBeChecked();
   await expectAppearance(page, "dark");
   await page.reload();
@@ -257,7 +257,7 @@ test("appearance stays usable when browser storage is unavailable", async ({ pag
   await page.locator("header .wordmark").click();
   await expectAppearance(page, "dark");
   await page.getByRole("navigation", { name: "Language", exact: true }).getByRole("link", { name: "ES", exact: true }).click();
-  await expect(page).toHaveURL(/\/es\/resume\/founder$/);
+  await expect(page).toHaveURL(/\/es$/);
   await expectAppearance(page, "dark");
   await page.getByTitle("Claro", { exact: true }).click();
   await expectAppearance(page, "light");

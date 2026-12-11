@@ -16,11 +16,19 @@ bun run dev
 
 Open [localhost:3000](http://localhost:3000). Analytics is disabled in the example configuration. See `docs/releasing.md` for production configuration.
 
+## Home page
+
+`/en` and `/es` are the home page, a poster layout inspired by [daddyyankee.com](https://daddyyankee.com/es). It shows the career record from `content/profile.json` as three acts, each opening with its starting year, followed by current projects, background, agent access and contact. The page is server rendered, includes schema.org `ProfilePage` data, and links its JSON and `llms.txt` versions from the document head.
+
+A floating player loads the Spotify embed of [Parachute by Paul Kalkbrenner](https://open.spotify.com/track/3NgAAoUZPkxL5mpvUI7Rl5) only after a click. It controls the embed through its postMessage protocol, so no Spotify script runs on the site and the CSP only allows `open.spotify.com` as a frame. Visitors who are not signed in to Spotify hear a 30 second preview. While the song plays, the hero photo pulses and the marquee speeds up.
+
+The founder and employee résumés remain at `/en/resume/founder` and `/en/resume/employee`.
+
 ## Second design
 
 Open `/en/v2` or `/es/v2` for the second design, based on [albinanikiforova.com](https://albinanikiforova.com/). It presents the same career record as eight chapters with interactive isometric drawings. The full portrait keeps its original proportions, and the existing cursor is shared with the original design.
 
-The matching CV pages are `/en/v2/resume/founder` and `/en/v2/resume/employee`, with Spanish versions under `/es/v2/resume/`. They reuse the existing experience details, PDF and JSON downloads, API and MCP. The second design defaults to dark and stores its Device, Light or Dark preference separately. The original résumé remains the default page and is linked from the second design's footer.
+The matching CV pages are `/en/v2/resume/founder` and `/en/v2/resume/employee`, with Spanish versions under `/es/v2/resume/`. They reuse the existing experience details, PDF and JSON downloads, API and MCP. The second design defaults to dark and stores its Device, Light or Dark preference separately. The original résumé is linked from the second design's footer.
 
 ## Validate a change
 

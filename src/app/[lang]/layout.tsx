@@ -11,6 +11,7 @@ const modernist = localFont({
   variable: "--font-modernist",
   weight: "700",
   display: "swap",
+  preload: false,
 });
 
 const vcr = localFont({
@@ -18,6 +19,7 @@ const vcr = localFont({
   variable: "--font-vcr",
   weight: "400",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

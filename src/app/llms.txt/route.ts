@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 export function GET() {
   const guide = `# Eduardo López
 
-Eduardo López is a founder and full stack AI engineer. This site publishes his professional background in English and Spanish.
+Eduardo López is a founder and full stack AI engineer. This site publishes his professional background in English and Spanish. The [home page](${SITE_URL}/en) ([Spanish](${SITE_URL}/es)) presents the same record as server rendered HTML with schema.org ProfilePage data, so a plain HTTP fetch reads every role, project and contact link.
 
 ## Résumé data
 

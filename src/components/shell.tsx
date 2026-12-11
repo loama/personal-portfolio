@@ -12,7 +12,7 @@ export function Header({ locale, path = "" }: { locale: Locale; path?: string })
   const es = locale === "es";
   return (
     <header className="relative z-20 mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 px-5 pb-5 pt-7 sm:px-10">
-      <Link prefetch={false} href={`/${locale}/resume/founder`} className="wordmark col-start-1 row-start-1 inline-flex min-h-11 flex-col items-start justify-center gap-0.5">
+      <Link prefetch={false} href={`/${locale}`} className="wordmark col-start-1 row-start-1 inline-flex min-h-11 flex-col items-start justify-center gap-0.5">
         <span className="font-display text-lg font-semibold leading-5 tracking-tight">eduardo lopez<span className="text-brand">.</span></span>
         <span className="text-xs leading-4 text-muted">{es ? "puedes llamarme edu" : "you can call me edu"}</span>
         <span className="sr-only">{es ? ", inicio" : ", home"}</span>
