@@ -8,11 +8,11 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
-      { source: "/", destination: "/en/resume/founder", permanent: false },
-      { source: "/about", destination: "/en/resume/founder", permanent: true },
-      { source: "/projects/:path*", destination: "/en/resume/founder#work", permanent: true },
-      { source: "/projects2", destination: "/en/resume/founder#work", permanent: true },
-      { source: "/speaking", destination: "/en/resume/founder#contact", permanent: true },
+      { source: "/", destination: "/en", permanent: false },
+      { source: "/about", destination: "/en", permanent: true },
+      { source: "/projects/:path*", destination: "/en#work", permanent: true },
+      { source: "/projects2", destination: "/en#work", permanent: true },
+      { source: "/speaking", destination: "/en#contact", permanent: true },
       { source: "/uses", destination: "/en/resume/employee", permanent: true },
     ];
   },
@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        { key: "Content-Security-Policy", value: `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'` },
+        { key: "Content-Security-Policy", value: `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://open.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'` },
       ],
     }, {
       source: "/api/project-preview/:project",
