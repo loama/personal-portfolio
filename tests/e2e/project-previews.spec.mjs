@@ -42,7 +42,7 @@ test("project previews display the current websites and remain linked at phone a
       if (project.name === "Supervisor") {
         await expect(content.getByRole("link", { name: "Supervisor home", exact: true }).first()).toBeVisible({ timeout: 15000 });
       } else {
-        await expect(content.getByRole("heading", { name: "Build software from a sentence.", exact: true })).toBeVisible({ timeout: 15000 });
+        await expect(content.getByRole("heading", { name: /^Create anything with your team and agents\./ })).toBeVisible({ timeout: 15000 });
       }
       const bounds = await preview.boundingBox();
       const container = await link.boundingBox();
@@ -80,7 +80,7 @@ test("preview responses block scripts and reject arbitrary sources", async ({ re
     expect(response.headers()["x-robots-tag"]).toBe("noindex");
     const html = await response.text();
     expect(html).not.toMatch(/<script\b|\son(?:click|load|error)=|<iframe\b/i);
-    expect(html).toContain(project === "supervisor" ? "Supervisor home" : "Build software");
+    expect(html).toContain(project === "supervisor" ? "Supervisor home" : "Create anything with your team and agents.");
   }
   expect((await request.get("/api/project-preview/unknown")).status()).toBe(404);
   expect((await request.get("/api/project-preview/live-transit")).status()).toBe(404);
