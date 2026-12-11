@@ -6,8 +6,7 @@ import { PDFDocument } from "pdf-lib";
 test("founder, team, language and resume navigation work", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/en");
-  await expect(page).toHaveURL(/\/en\/resume\/founder$/);
+  await page.goto("/en/resume/founder");
   await expect(page).toHaveTitle(/Eduardo L\u00F3pez/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Eduardo López");
   const footer = page.getByRole("contentinfo");
@@ -37,7 +36,10 @@ test("founder, team, language and resume navigation work", async ({ page }) => {
   await expect(page).toHaveURL(/\/es\/resume\/employee$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.locator("header .wordmark").click();
-  await expect(page).toHaveURL(/\/es\/resume\/founder$/);
+  await expect(page).toHaveURL(/\/es$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/es\/resume\/employee$/);
+  await page.goto("/es/resume/founder");
   await expect(footer.getByRole("link", { name: "Empleado y consultor", exact: true })).toHaveCount(0);
   await expect(footer.getByRole("link", { name: "Privacidad", exact: true })).toHaveCount(0);
   await expect(page.locator("header").getByRole("link", { name: "Preferencias de cookies", exact: true })).toHaveAttribute("href", "/es/privacy");
@@ -53,7 +55,6 @@ test("founder, team, language and resume navigation work", async ({ page }) => {
 test("previous landing and project links reach the relevant resume", async ({ page }) => {
   for (const locale of ["en", "es"]) {
     for (const [source, destination] of [
-      ["", "/resume/founder"],
       ["/work", "/resume/employee"],
       ["/work/amiloz", "/resume/founder#experience-amiloz"],
       ["/work/nixtla", "/resume/employee#experience-nixtla"],
@@ -132,7 +133,7 @@ test("layout fits small phones through wide screens", async ({ page }, testInfo)
   }
 });
 test("key pages have no automated accessibility violations", async ({ page }) => {
-  for (const path of ["/en/resume/founder", "/es/resume/founder", "/en/resume/employee", "/es/resume/employee", "/en/agents", "/es/privacy"]) {
+  for (const path of ["/en", "/es", "/en/resume/founder", "/es/resume/founder", "/en/resume/employee", "/es/resume/employee", "/en/agents", "/es/privacy"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(results.violations, `${path}: ${JSON.stringify(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`).toEqual([]);
@@ -270,7 +271,7 @@ test("browser privacy signals prevent tracking and explain the choice", async ({
   page.on("request", (request) => {
     if (request.url().endsWith("/api/events")) events.push(request.url());
   });
-  await page.goto("/en");
+  await page.goto("/en/resume/founder");
   await expect(page.getByRole("button", { name: "Privacy options", exact: true })).toHaveCount(0);
   await page.locator("header").getByRole("link", { name: "Cookie settings", exact: true }).click();
   await page.getByRole("button", { name: "Privacy options", exact: true }).click();
